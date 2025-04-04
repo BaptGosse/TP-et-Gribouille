@@ -5,7 +5,11 @@ import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.control.Button;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
+import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -51,6 +55,15 @@ public class HelloApplication extends Application {
             dessin.getGraphicsContext2D().strokeLine(prevX, prevY, draggedEvent.getX(), draggedEvent.getY());
             prevX = draggedEvent.getX();
             prevY = draggedEvent.getY();
+        });
+
+        Pane pane = (Pane) dessin.getParent();
+        pane.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
+            if(event.getButton() == MouseButton.SECONDARY) {
+                Circle circle = new Circle(event.getX(), event.getY(), 5);
+                circle.setMouseTransparent(true);
+                pane.getChildren().add(circle);
+            }
         });
     }
 
