@@ -67,6 +67,11 @@ public class TP2App extends Application {
       if (selected != -1) {
         droite.getItems().add(gauche.getItems().get(selected));
         gauche.getItems().remove(gauche.getItems().get(selected));
+
+        retireTout.setDisable(false);
+        if(gauche.getItems().isEmpty()) {
+          ajouteTout.setDisable(true);
+        }
       }
       gauche.getSelectionModel().clearSelection();
     });
@@ -76,6 +81,11 @@ public class TP2App extends Application {
       if (selected != -1) {
         gauche.getItems().add(droite.getItems().get(selected));
         droite.getItems().remove(droite.getItems().get(selected));
+
+        ajouteTout.setDisable(false);
+        if(droite.getItems().isEmpty()) {
+          retireTout.setDisable(true);
+        }
       }
       droite.getSelectionModel().clearSelection();
     });
