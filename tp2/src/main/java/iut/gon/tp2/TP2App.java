@@ -51,7 +51,24 @@ public class TP2App extends Application {
   private void prepareBoutons() {
     ajouteTout.setOnAction(this::onAjouteTout);
     retireTout.setOnAction(this::onRetireTout);
-    // TODO actions des deux boutons centraux
+
+    versDroite.setOnAction(actionEvent ->{
+      Integer selected = gauche.getSelectionModel().getSelectedIndex();
+      if (selected != -1) {
+        droite.getItems().add(gauche.getItems().get(selected));
+        gauche.getItems().remove(gauche.getItems().get(selected));
+      }
+      gauche.getSelectionModel().clearSelection();
+    });
+
+    versGauche.setOnAction(actionEvent ->{
+      Integer selected = droite.getSelectionModel().getSelectedIndex();
+      if (selected != -1) {
+        gauche.getItems().add(droite.getItems().get(selected));
+        droite.getItems().remove(droite.getItems().get(selected));
+      }
+      droite.getSelectionModel().clearSelection();
+    });
   }
 
   /** Ajoute tous les éléments de gauche dans la liste de droite
@@ -59,13 +76,17 @@ public class TP2App extends Application {
   private void onAjouteTout(ActionEvent actionEvent) {
     droite.getItems().addAll(gauche.getItems());
     gauche.getItems().clear();
-    //TODO active/désactive les boutons
+    ajouteTout.setDisable(true);
+    retireTout.setDisable(false);
   }
 
   /** Ajoute tous les éléments de droite dans la liste de gauche
    Active le bouton "Ajouter tout" et désactive le bouton "Retirer tout" */
   private void onRetireTout(ActionEvent actionEvent) {
-    //TODO
+    gauche.getItems().addAll(droite.getItems());
+    droite.getItems().clear();
+    retireTout.setDisable(true);
+    ajouteTout.setDisable(false);
   }
 
   /** Prépare les menus et leurs événements */
