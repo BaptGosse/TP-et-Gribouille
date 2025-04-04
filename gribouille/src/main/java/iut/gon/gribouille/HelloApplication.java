@@ -49,6 +49,8 @@ public class HelloApplication extends Application {
 
         dessin.addEventHandler(MouseEvent.MOUSE_DRAGGED, draggedEvent -> {
             dessin.getGraphicsContext2D().strokeLine(prevX, prevY, draggedEvent.getX(), draggedEvent.getY());
+            prevX = draggedEvent.getX();
+            prevY = draggedEvent.getY();
         });
     }
 
