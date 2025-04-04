@@ -1,4 +1,4 @@
-package iut.gon.gribouilletp1;
+package iut.gon.gribouille;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
