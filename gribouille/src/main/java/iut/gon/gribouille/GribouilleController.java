@@ -6,6 +6,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.shape.Rectangle;
@@ -15,61 +16,74 @@ import java.util.ResourceBundle;
 
 public class GribouilleController implements Initializable {
 
-        @FXML
-        private Rectangle grib_aqua;
+    @FXML
+    private Rectangle grib_aqua;
 
-        @FXML
-        private Rectangle grib_black;
+    @FXML
+    private Rectangle grib_black;
 
-        @FXML
-        private Rectangle grib_blue;
+    @FXML
+    private Rectangle grib_blue;
 
-        @FXML
-        private TilePane grib_color;
+    @FXML
+    private TilePane grib_color;
 
-        @FXML
-        private ColorPicker grib_color_selector;
+    @FXML
+    private ColorPicker grib_color_selector;
 
-        @FXML
-        private Label grib_footer_tool;
+    @FXML
+    private Label grib_footer_tool;
 
-        @FXML
-        private Label grib_footer_x;
+    @FXML
+    private Label grib_footer_x;
 
-        @FXML
-        private Label grib_footer_y;
+    @FXML
+    private Label grib_footer_y;
 
-        @FXML
-        private Rectangle grib_green;
+    @FXML
+    private Rectangle grib_green;
 
-        @FXML
-        private Canvas grib_grid_canvas;
+    @FXML
+    private Canvas grib_grid_canvas;
 
-        @FXML
-        private Pane grib_grid_pane;
+    @FXML
+    private Pane grib_grid_pane;
 
-        @FXML
-        private Rectangle grib_pink;
+    @FXML
+    private Rectangle grib_pink;
 
-        @FXML
-        private Rectangle grib_red;
+    @FXML
+    private Rectangle grib_red;
 
-        @FXML
-        private Rectangle grib_white;
+    @FXML
+    private Rectangle grib_white;
 
-        @FXML
-        private Rectangle grib_yellow;
+    @FXML
+    private Rectangle grib_yellow;
 
-        @FXML
-        private ToggleGroup outils;
+    @FXML
+    private ToggleGroup outils;
 
-        @FXML
-        private ToggleGroup epaisseur;
+    @FXML
+    private ToggleGroup epaisseur;
 
+    private double prevX;
+    private double prevY;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         grib_grid_canvas.widthProperty().bind(grib_grid_pane.widthProperty());
         grib_grid_canvas.heightProperty().bind(grib_grid_pane.heightProperty());
+    }
+
+    public void onMousePressed(MouseEvent mousePressedEvent) {
+        prevX = mousePressedEvent.getX();
+        prevY = mousePressedEvent.getY();
+    }
+
+    public void onMouseDragged(MouseEvent mouseDraggedEvent) {
+        grib_grid_canvas.getGraphicsContext2D().strokeLine(prevX, prevY, mouseDraggedEvent.getX(), mouseDraggedEvent.getY());
+        prevX = mouseDraggedEvent.getX();
+        prevY = mouseDraggedEvent.getY();
     }
 }

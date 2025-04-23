@@ -21,7 +21,6 @@ public class GribouilleApplication extends Application {
         Scene scene = new Scene(fxmlLoader.load(), 600, 400);
 
         fermerFenetre(stage);
-        dessineCanva(scene);
 
         stage.setTitle("");
         stage.setScene(scene);
@@ -36,21 +35,6 @@ public class GribouilleApplication extends Application {
             } else {
                 event.consume();
             }
-        });
-    }
-
-    private void dessineCanva(Scene scene){
-        Canvas dessin = (Canvas) scene.lookup("Canvas");
-
-        dessin.addEventHandler(MouseEvent.MOUSE_PRESSED, pressedEvent -> {
-            prevX = pressedEvent.getX();
-            prevY = pressedEvent.getY();
-        });
-
-        dessin.addEventHandler(MouseEvent.MOUSE_DRAGGED, draggedEvent -> {
-            dessin.getGraphicsContext2D().strokeLine(prevX, prevY, draggedEvent.getX(), draggedEvent.getY());
-            prevX = draggedEvent.getX();
-            prevY = draggedEvent.getY();
         });
     }
 
