@@ -26,7 +26,7 @@ public class GribouilleApplication extends Application {
 
         fermerFenetre(stage);
 
-        stage.setTitle("");
+        stage.titleProperty().bind(dessin.nomDuFichierProperty());
         stage.setScene(scene);
         stage.show();
     }

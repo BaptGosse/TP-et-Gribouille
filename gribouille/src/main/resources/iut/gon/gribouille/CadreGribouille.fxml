@@ -132,7 +132,7 @@
    <center>
       <Pane fx:id="grib_grid_pane" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Canvas fx:id="grib_grid_canvas" onMousePressed="#onMousePressed" onMouseDragged="#onMouseDragged" height="344.0" layoutX="1.0" width="483.0" />
+            <Canvas fx:id="grib_grid_canvas" onMousePressed="#onMousePressed" onMouseDragged="#onMouseDragged" onMouseMoved="#onMouseMoved" height="344.0" layoutX="1.0" width="483.0" />
          </children>
       </Pane>
    </center>
