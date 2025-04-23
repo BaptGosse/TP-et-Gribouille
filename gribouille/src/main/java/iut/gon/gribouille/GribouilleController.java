@@ -1,5 +1,9 @@
 package iut.gon.gribouille;
 
+import iut.gon.gribouille.modele.Dessin;
+import iut.gon.gribouille.modele.Figure;
+import iut.gon.gribouille.modele.Point;
+import iut.gon.gribouille.modele.Trace;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.canvas.Canvas;
@@ -67,22 +71,49 @@ public class GribouilleController implements Initializable {
     @FXML
     private ToggleGroup epaisseur;
 
+    private Dessin dessin;
+
     private double prevX;
     private double prevY;
+
+    private Trace trace;
+
+    public GribouilleController(Dessin dessin) {
+        this.dessin = dessin;
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         grib_grid_canvas.widthProperty().bind(grib_grid_pane.widthProperty());
         grib_grid_canvas.heightProperty().bind(grib_grid_pane.heightProperty());
+
+        grib_grid_canvas.widthProperty().addListener((observable, oldValue, newValue) -> {
+            for(Figure figure : dessin.getFigures()) {
+                for(int i = 0; i < figure.getPoints().size()-1; i++){
+                    grib_grid_canvas.getGraphicsContext2D().strokeLine(figure.getPoints().get(i).getX(), figure.getPoints().get(i).getY(), figure.getPoints().get(i+1).getX(), figure.getPoints().get(i+1).getY());
+                }
+            }
+        });
+
+        grib_grid_canvas.heightProperty().addListener((observable, oldValue, newValue) -> {
+            for(Figure figure : dessin.getFigures()) {
+                for(int i = 0; i < figure.getPoints().size()-1; i++){
+                    grib_grid_canvas.getGraphicsContext2D().strokeLine(figure.getPoints().get(i).getX(), figure.getPoints().get(i).getY(), figure.getPoints().get(i+1).getX(), figure.getPoints().get(i+1).getY());
+                }
+            }
+        });
     }
 
     public void onMousePressed(MouseEvent mousePressedEvent) {
         prevX = mousePressedEvent.getX();
         prevY = mousePressedEvent.getY();
+        trace = new Trace(3, "black", prevX, prevY);
+        dessin.addFigure(trace);
     }
 
     public void onMouseDragged(MouseEvent mouseDraggedEvent) {
         grib_grid_canvas.getGraphicsContext2D().strokeLine(prevX, prevY, mouseDraggedEvent.getX(), mouseDraggedEvent.getY());
+        trace.addPoint(new Point(mouseDraggedEvent.getX(), mouseDraggedEvent.getY()));
         prevX = mouseDraggedEvent.getX();
         prevY = mouseDraggedEvent.getY();
     }
