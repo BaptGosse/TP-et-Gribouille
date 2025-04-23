@@ -60,7 +60,7 @@
                         <!-- Default configuration for running with: mvn clean javafx:run -->
                         <id>default-cli</id>
                         <configuration>
-                            <mainClass>iut.gon.gribouille/iut.gon.gribouille.HelloApplication</mainClass>
+                            <mainClass>iut.gon.gribouille/iut.gon.gribouille.GribouilleApplication</mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
                             <jlinkImageName>app</jlinkImageName>
