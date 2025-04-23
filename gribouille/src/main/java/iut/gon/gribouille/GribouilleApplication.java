@@ -1,5 +1,6 @@
 package iut.gon.gribouille;
 
+import iut.gon.gribouille.modele.Dessin;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -10,20 +11,22 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-public class HelloApplication extends Application {
+public class GribouilleApplication extends Application {
 
     private double prevX;
     private double prevY;
 
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(HelloApplication.class.getResource("CadreGribouille.fxml"));
-        Scene scene = new Scene(fxmlLoader.load(), 600, 400);
+        FXMLLoader fxmlLoader = new FXMLLoader(GribouilleApplication.class.getResource("CadreGribouille.fxml"));
+        Dessin dessin = new Dessin();
+        GribouilleController controller = new GribouilleController(dessin);
+        fxmlLoader.setController(controller);
+        Scene scene = new Scene(fxmlLoader.load());
 
         fermerFenetre(stage);
-        dessineCanva(scene);
 
-        stage.setTitle("");
+        stage.titleProperty().bind(dessin.nomDuFichierProperty());
         stage.setScene(scene);
         stage.show();
     }
@@ -36,21 +39,6 @@ public class HelloApplication extends Application {
             } else {
                 event.consume();
             }
-        });
-    }
-
-    private void dessineCanva(Scene scene){
-        Canvas dessin = (Canvas) scene.lookup("Canvas");
-
-        dessin.addEventHandler(MouseEvent.MOUSE_PRESSED, pressedEvent -> {
-            prevX = pressedEvent.getX();
-            prevY = pressedEvent.getY();
-        });
-
-        dessin.addEventHandler(MouseEvent.MOUSE_DRAGGED, draggedEvent -> {
-            dessin.getGraphicsContext2D().strokeLine(prevX, prevY, draggedEvent.getX(), draggedEvent.getY());
-            prevX = draggedEvent.getX();
-            prevY = draggedEvent.getY();
         });
     }
 
