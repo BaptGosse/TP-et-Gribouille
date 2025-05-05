@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextInputDialog;
@@ -23,8 +24,9 @@ public class GrilleController implements Initializable {
   private GrilleModel modele;
   private Scores table;
 
-  public GrilleController() {
+  public GrilleController(Scores scores) {
     this.modele =  new GrilleModel();
+    this.table = scores;
   }
 
   private @FXML GridPane grille;
@@ -79,8 +81,15 @@ public class GrilleController implements Initializable {
     modele.nouvellePartie();
   }
   @FXML
-  public void onMenuTable(ActionEvent evt) {
-    //TODO appeler la table des scores
+  public void onMenuTable(ActionEvent evt) throws IOException {
+    FXMLLoader fxmlLoader = new FXMLLoader(Morpion.class.getResource("table.fxml"));
+    Parent parent = fxmlLoader.load();
+
+    TableController controller = fxmlLoader.getController();
+
+    controller.setScores(table);
+
+    grille.getScene().setRoot(parent);
   }
 
   @FXML
