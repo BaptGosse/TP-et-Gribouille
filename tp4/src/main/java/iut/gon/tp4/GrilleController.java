@@ -71,9 +71,20 @@ public class GrilleController implements Initializable {
   }
 
   private void onGagne(String joueur) {
-    //TODO demander le nom du joueur
-    //TODO modifier scores
-    //TODO appeler la table des scores
+    if (joueur == null) {
+      table.ajouteNulle();
+    }
+    else {
+      TextInputDialog dialog = new TextInputDialog();
+
+      dialog.setTitle("Comment se nomme le gagnant");
+      dialog.setHeaderText(null);
+
+      dialog.showAndWait();
+
+      table.ajouteVictoire(dialog.getResult());
+    }
+    this.showTable();
   }
 
   @FXML
@@ -81,19 +92,28 @@ public class GrilleController implements Initializable {
     modele.nouvellePartie();
   }
   @FXML
-  public void onMenuTable(ActionEvent evt) throws IOException {
-    FXMLLoader fxmlLoader = new FXMLLoader(Morpion.class.getResource("table.fxml"));
-    Parent parent = fxmlLoader.load();
-
-    TableController controller = fxmlLoader.getController();
-
-    controller.setScores(table);
-
-    grille.getScene().setRoot(parent);
+  public void onMenuTable(ActionEvent evt) {
+    this.showTable();
   }
 
   @FXML
   public void onMenuQuitter(ActionEvent evt) {
     Platform.exit();
+  }
+
+  private void showTable() {
+    try {
+      FXMLLoader fxmlLoader = new FXMLLoader(Morpion.class.getResource("table.fxml"));
+      Parent parent = fxmlLoader.load();
+
+      TableController controller = fxmlLoader.getController();
+
+      controller.setScores(table);
+
+      grille.getScene().setRoot(parent);
+    }
+    catch (IOException ex) {
+      System.out.println(ex.getMessage());
+    }
   }
 }

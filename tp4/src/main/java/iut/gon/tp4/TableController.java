@@ -4,6 +4,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -20,7 +21,7 @@ public class TableController {
 
 
   public void onFermer(ActionEvent event) {
-    //TODO appeler la grille
+    this.showGrid();
   }
 
   public void onReinit(ActionEvent event) {
@@ -33,5 +34,21 @@ public class TableController {
     table.getColumns().get(0).setCellValueFactory(new PropertyValueFactory<>("joueur"));
     table.getColumns().get(1).setCellValueFactory(new PropertyValueFactory<>("victoires"));
     nbNulles.textProperty().set(String.valueOf(scores.getNulles()));
+  }
+
+  private void showGrid() {
+    try {
+      FXMLLoader fxmlLoader = new FXMLLoader(Morpion.class.getResource("grille.fxml"));
+
+      GrilleController controller = new GrilleController(scores);
+      fxmlLoader.setController(controller);
+
+      Parent parent = fxmlLoader.load();
+
+      table.getScene().setRoot(parent);
+    }
+    catch (IOException ex) {
+      System.out.println(ex.getMessage());
+    }
   }
 }
