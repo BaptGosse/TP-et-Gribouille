@@ -24,6 +24,8 @@ public class GrilleController implements Initializable {
   private GrilleModel modele;
   private Scores table;
 
+  private @FXML MenusController menusController;
+
   public GrilleController(Scores scores) {
     this.modele =  new GrilleModel();
     this.table = scores;
@@ -52,6 +54,8 @@ public class GrilleController implements Initializable {
         label.setFont(Font.font(24));
       }
     joueur.textProperty().bind(modele.texteJoueur);
+
+    menusController.setParams(modele, table);
   }
 
   public void joueCase(int lg, int col) {
@@ -84,24 +88,6 @@ public class GrilleController implements Initializable {
 
       table.ajouteVictoire(dialog.getResult());
     }
-    this.showTable();
-  }
-
-  @FXML
-  public void onMenuNouvelle(ActionEvent evt) {
-    modele.nouvellePartie();
-  }
-  @FXML
-  public void onMenuTable(ActionEvent evt) {
-    this.showTable();
-  }
-
-  @FXML
-  public void onMenuQuitter(ActionEvent evt) {
-    Platform.exit();
-  }
-
-  private void showTable() {
     try {
       FXMLLoader fxmlLoader = new FXMLLoader(Morpion.class.getResource("table.fxml"));
       Parent parent = fxmlLoader.load();
