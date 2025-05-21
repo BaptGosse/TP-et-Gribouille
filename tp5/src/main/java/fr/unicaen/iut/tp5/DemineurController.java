@@ -1,0 +1,80 @@
+package fr.unicaen.iut.tp5;
+
+import javafx.fxml.Initializable;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.Menu;
+import javafx.scene.control.MenuBar;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.RadioMenuItem;
+import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
+
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class DemineurController implements Initializable {
+    @FXML
+    private BorderPane tp5_bp;
+
+    @FXML
+    private MenuBar tp5_mb;
+
+    @FXML
+    private Menu tp5_menu_game;
+
+    @FXML
+    private MenuItem tp5_mg_leave;
+
+    @FXML
+    private Menu tp5_menu_difficulty;
+
+    @FXML
+    private RadioMenuItem tp5_md_easy;
+
+    @FXML
+    private ToggleGroup difficulty;
+
+    @FXML
+    private RadioMenuItem tp5_md_middle;
+
+    @FXML
+    private RadioMenuItem tp5_md_difficult;
+
+    @FXML
+    private Label tp5_unknown;
+
+    @FXML
+    private TextField tp5_unknown_entry;
+
+    @FXML
+    private Label tp5_mark;
+
+    @FXML
+    private TextField tp5_mark_entry;
+
+    @FXML
+    private GridPane tp5_gp;
+
+    private ModeleDemineur modeleDemineur;
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        modeleDemineur = new ModeleDemineur(1,1,1);
+
+        tp5_unknown_entry.textProperty().bind(modeleDemineur.nbInconnuesProperty().asString());
+        tp5_mark_entry.textProperty().bind(modeleDemineur.nbMarquesProperty().asString());
+
+        difficulty.selectedToggleProperty().addListener((observableValue, toggle, t1) -> {
+            initGrille(observableValue.getValue().getUserData());
+        });
+    }
+
+    public void initGrille(Object userData){
+        String userD = (String) userData;
+        int[] parsedUserData = ModeleDemineur.parseUserData(userD);
+        modeleDemineur.setTaille(parsedUserData[0], parsedUserData[1], parsedUserData[2]);
+    }
+}
