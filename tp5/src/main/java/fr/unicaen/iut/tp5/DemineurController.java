@@ -10,7 +10,9 @@ import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.RowConstraints;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -60,6 +62,8 @@ public class DemineurController implements Initializable {
 
     private ModeleDemineur modeleDemineur;
 
+    private int[] parsedUserData;
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         modeleDemineur = new ModeleDemineur(1,1,1);
@@ -74,7 +78,18 @@ public class DemineurController implements Initializable {
 
     public void initGrille(Object userData){
         String userD = (String) userData;
-        int[] parsedUserData = ModeleDemineur.parseUserData(userD);
+        parsedUserData = ModeleDemineur.parseUserData(userD);
         modeleDemineur.setTaille(parsedUserData[0], parsedUserData[1], parsedUserData[2]);
+
+        tp5_gp.getColumnConstraints().clear();
+        tp5_gp.getRowConstraints().clear();
+
+        for(int i = 0; i < parsedUserData[0]; i++){
+            tp5_gp.getColumnConstraints().add(i, new ColumnConstraints(32));
+        }
+
+        for (int i = 0; i < parsedUserData[1]; i++){
+            tp5_gp.getRowConstraints().add(i, new RowConstraints(32));
+        }
     }
 }
