@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioMenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+
+<BorderPane fx:id="tp5_bp" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1">
+   <top>
+      <VBox prefHeight="60.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+         <children>
+            <MenuBar fx:id="tp5_mb">
+              <menus>
+                <Menu mnemonicParsing="false" text="Jeu" fx:id="tp5_menu_game">
+                  <items>
+                    <MenuItem mnemonicParsing="false" text="Quitter" fx:id="tp5_mg_leave"/>
+                  </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Difficulté" fx:id="tp5_menu_difficulty">
+                     <items>
+                        <RadioMenuItem mnemonicParsing="false" text="Facile" userData="10;10;10" fx:id="tp5_md_easy">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="difficulty" />
+                           </toggleGroup>
+                        </RadioMenuItem>
+                        <RadioMenuItem mnemonicParsing="false" text="Moyen" toggleGroup="$difficulty" userData="20;20;50" fx:id="tp5_md_middle"/>
+                        <RadioMenuItem mnemonicParsing="false" text="Difficile" toggleGroup="$difficulty" userData="30;20;100" fx:id="tp5_md_difficult" />
+                     </items>
+                </Menu>
+              </menus>
+            </MenuBar>
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Label prefHeight="27.0" prefWidth="124.0" text="Nombre d'inconnus" fx:id="tp5_unknown"/>
+                  <TextField editable="false" focusTraversable="false" prefHeight="14.0" prefWidth="149.0" fx:id="tp5_unknown_entry"/>
+                  <Label prefHeight="25.0" prefWidth="135.0" text="  Nombre de marques" fx:id="tp5_mark"/>
+                  <TextField editable="false" focusTraversable="false" fx:id="tp5_mark_entry"/>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <GridPane gridLinesVisible="true" BorderPane.alignment="CENTER" fx:id="tp5_gp"></GridPane>
+   </center>
+</BorderPane>
