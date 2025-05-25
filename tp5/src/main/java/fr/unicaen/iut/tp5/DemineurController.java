@@ -9,10 +9,12 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.RowConstraints;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
+import javafx.scene.text.TextAlignment;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -64,6 +66,7 @@ public class DemineurController implements Initializable {
 
     private int[] parsedUserData;
 
+    private Background[] backgrounds = {new Background(new BackgroundFill(Color.AQUA, new CornerRadii(20), null)), new Background(new BackgroundFill(Color.LIGHTGRAY, new CornerRadii(0), null)), new Background(new BackgroundFill(Color.RED, new CornerRadii(0), null)), new Background(new BackgroundFill(Color.LEMONCHIFFON, new CornerRadii(0), null))};
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         modeleDemineur = new ModeleDemineur(1,1,1);
@@ -90,6 +93,27 @@ public class DemineurController implements Initializable {
 
         for (int i = 0; i < parsedUserData[1]; i++){
             tp5_gp.getRowConstraints().add(i, new RowConstraints(32));
+        }
+
+        for(int i = 0; i < parsedUserData[0]; i++){
+            for (int j = 0; j < parsedUserData[1]; j++){
+                Label label = new Label();
+                label.setPrefSize(31,31);
+                label.setBackground(backgrounds[0]);
+                label.setTextAlignment(TextAlignment.CENTER);
+                label.textProperty().bind(modeleDemineur.texteProperty(i, j));
+                int monI = i;
+                int monJ = j;
+                label.addEventHandler(MouseEvent.MOUSE_CLICKED, evt -> {
+                    if(evt.getButton() == MouseButton.PRIMARY){
+                        modeleDemineur.revele(monI,monJ);
+                    }
+                    else if(evt.getButton() == MouseButton.SECONDARY){
+                        modeleDemineur.marque(monI, monJ);
+                    }
+                });
+                tp5_gp.add(label, i, j);
+            }
         }
     }
 }
