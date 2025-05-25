@@ -111,6 +111,19 @@ public class DemineurController implements Initializable {
                     else if(evt.getButton() == MouseButton.SECONDARY){
                         modeleDemineur.marque(monI, monJ);
                     }
+                    switch (modeleDemineur.texteProperty(monI, monJ).get()){
+                        case "?":
+                            label.setBackground(backgrounds[0]);
+                            break;
+                        case "X":
+                            label.setBackground(backgrounds[2]);
+                            break;
+                        case "P":
+                            label.setBackground(backgrounds[3]);
+                            break;
+                        default:
+                            label.setBackground(backgrounds[1]);
+                    }
                 });
                 tp5_gp.add(label, i, j);
             }
