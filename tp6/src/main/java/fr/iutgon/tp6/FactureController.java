@@ -49,6 +49,9 @@ public class FactureController implements Initializable {
   }
 
   public void onAjouter(ActionEvent actionEvent) {
-    //TODO ajouter un produit aléatoire à la table
+    Random rand = new Random();
+    Ligne ligne = new Ligne(56, FabriqueProduits.getProduits().get(rand.nextInt(FabriqueProduits.getProduits().size()-1)));
+
+    table.getItems().add(ligne);
   }
 }
