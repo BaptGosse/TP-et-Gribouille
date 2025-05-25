@@ -50,8 +50,50 @@ public class FactureController implements Initializable {
 
   public void onAjouter(ActionEvent actionEvent) {
     Random rand = new Random();
-    Ligne ligne = new Ligne(56, FabriqueProduits.getProduits().get(rand.nextInt(FabriqueProduits.getProduits().size()-1)));
+    Ligne ligne = new Ligne(rand.nextInt(1454), FabriqueProduits.getProduits().get(rand.nextInt(FabriqueProduits.getProduits().size()-1)));
 
     table.getItems().add(ligne);
+
+    Callback<TableColumn.CellDataFeatures<Ligne,Produit>,ObservableValue<Produit>> produitCallback = new Callback<TableColumn.CellDataFeatures<Ligne, Produit>, ObservableValue<Produit>>() {
+      @Override
+      public ObservableValue<Produit> call(TableColumn.CellDataFeatures<Ligne, Produit> ligne) {
+        return ligne.getValue().produitProperty();
+      }
+    };
+
+    Callback<TableColumn.CellDataFeatures<Ligne,Number>,ObservableValue<Number>> qteCallback = new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>() {
+      @Override
+      public ObservableValue<Number> call(TableColumn.CellDataFeatures<Ligne, Number> ligne) {
+        return ligne.getValue().qteProperty();
+      }
+    };
+
+    Callback<TableColumn.CellDataFeatures<Ligne,Number>,ObservableValue<Number>> unitCallback = new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>() {
+      @Override
+      public ObservableValue<Number> call(TableColumn.CellDataFeatures<Ligne, Number> ligne) {
+        return ligne.getValue().getProduit().prixProperty();
+      }
+    };
+
+    Callback<TableColumn.CellDataFeatures<Ligne,Number>,ObservableValue<Number>> htCallback = new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>() {
+      @Override
+      public ObservableValue<Number> call(TableColumn.CellDataFeatures<Ligne, Number> ligne) {
+        return ligne.getValue().totalHTProperty();
+      }
+    };
+
+    Callback<TableColumn.CellDataFeatures<Ligne,Number>,ObservableValue<Number>> ttcCallback = new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>>() {
+      @Override
+      public ObservableValue<Number> call(TableColumn.CellDataFeatures<Ligne, Number> ligne) {
+        return ligne.getValue().totalTTCProperty();
+      }
+    };
+
+    //qte.setCellValueFactory(qteCallback);
+    qte.setCellValueFactory(pbm -> pbm.getValue().qteProperty().asObject());
+    produit.setCellValueFactory(produitCallback);
+    prixUnitaire.setCellValueFactory(unitCallback);
+    totalHT.setCellValueFactory(htCallback);
+    totalTTC.setCellValueFactory(ttcCallback);
   }
 }
