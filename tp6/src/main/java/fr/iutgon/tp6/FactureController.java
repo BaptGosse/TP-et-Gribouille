@@ -67,6 +67,9 @@ public class FactureController implements Initializable {
         return null;
       }
     }, FXCollections.observableList(FabriqueProduits.getProduits())));
+    prixUnitaire.setCellFactory(f -> new FloatFormatting<>());
+    totalHT.setCellFactory(f -> new FloatFormatting<>());
+    totalTTC.setCellFactory(f -> new FloatFormatting<>());
   }
 
   public void onAjouter(ActionEvent actionEvent) {
@@ -118,6 +121,6 @@ public class FactureController implements Initializable {
     totalTTC.setCellValueFactory(ttcCallback);
 
     invoice = Bindings.add(ligne.totalTTCProperty(), invoice);
-    sommeFacture.textProperty().bind(invoice.asString());
+    sommeFacture.textProperty().bind(invoice.asString("%.2f €"));
   }
 }
