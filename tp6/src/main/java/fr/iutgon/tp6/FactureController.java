@@ -4,8 +4,11 @@ import fr.iutgon.tp6.modele.FabriqueProduits;
 import fr.iutgon.tp6.modele.Ligne;
 import fr.iutgon.tp6.modele.Produit;
 import javafx.beans.binding.Bindings;
+import javafx.beans.binding.NumberBinding;
 import javafx.beans.binding.NumberExpression;
+import javafx.beans.property.FloatProperty;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
+import javafx.beans.property.SimpleFloatProperty;
 import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -34,6 +37,7 @@ public class FactureController implements Initializable {
   public TableColumn<Ligne, Number> prixUnitaire;
   public TableColumn<Ligne, Number> totalHT;
   public TableColumn<Ligne, Number> totalTTC;
+  public NumberExpression invoice = new SimpleFloatProperty(0f);
   public TextField sommeFacture;
 
   /**
@@ -112,5 +116,8 @@ public class FactureController implements Initializable {
     prixUnitaire.setCellValueFactory(unitCallback);
     totalHT.setCellValueFactory(htCallback);
     totalTTC.setCellValueFactory(ttcCallback);
+
+    invoice = Bindings.add(ligne.totalTTCProperty(), invoice);
+    sommeFacture.textProperty().bind(invoice.asString());
   }
 }
