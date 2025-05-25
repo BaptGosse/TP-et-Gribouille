@@ -45,7 +45,24 @@ public class FactureController implements Initializable {
    */
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    //TODO préparer la table
+    qte.setCellFactory(TextFieldTableCell.forTableColumn(new IntegerStringConverter()));
+    produit.setCellFactory(cell -> new ChoiceBoxTableCell<>(new StringConverter<Produit>() {
+
+      @Override
+      public String toString(Produit produit) {
+        return produit.getNom();
+      }
+
+      @Override
+      public Produit fromString(String s) {
+        for(Produit p : FabriqueProduits.getProduits()) {
+          if(p.getNom().equals(s)) {
+            return p;
+          }
+        }
+        return null;
+      }
+    }, FXCollections.observableList(FabriqueProduits.getProduits())));
   }
 
   public void onAjouter(ActionEvent actionEvent) {
