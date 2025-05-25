@@ -16,7 +16,10 @@ public class Ligne {
 
   /** Construit une ligne de facture */
   public Ligne(int qte, Produit produit) {
-    //TODO préparer la ligne
+    this.qte = new SimpleIntegerProperty(qte);
+    this.produit = new SimpleObjectProperty<>(produit);
+    this.totalHT = Bindings.multiply(this.produitProperty().get().prixProperty(), this.qte);
+    this.totalTTC = Bindings.multiply(this.produitProperty().get().getTva(), this.totalHT);
   }
 
   @Override
