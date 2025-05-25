@@ -18,8 +18,8 @@ public class Ligne {
   public Ligne(int qte, Produit produit) {
     this.qte = new SimpleIntegerProperty(qte);
     this.produit = new SimpleObjectProperty<>(produit);
-    this.totalHT = Bindings.multiply(this.produitProperty().get().prixProperty(), this.qte);
-    this.totalTTC = Bindings.multiply(this.produitProperty().get().getTva(), this.totalHT);
+    this.totalHT = Bindings.multiply(Bindings.selectFloat(this.produitProperty(), "prix"), this.qte);
+    this.totalTTC = Bindings.multiply(Bindings.selectFloat(this.produitProperty(), "tva"), this.totalHT);
   }
 
   @Override
