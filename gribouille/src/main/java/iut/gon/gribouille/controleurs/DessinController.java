@@ -33,41 +33,19 @@ public class DessinController implements Initializable {
         grib_grid_canvas.heightProperty().bind(grib_grid_pane.heightProperty());
 
         grib_grid_canvas.widthProperty().addListener((observable, oldValue, newValue) -> {
-            for(Figure figure : controleur.dessin.getFigures()) {
-                if(figure instanceof Trace) {
-                    for (int i = 0; i < figure.getPoints().size() - 1; i++) {
-                        trace(figure.getPoints().get(i).getX(), figure.getPoints().get(i).getY(), figure.getPoints().get(i + 1).getX(), figure.getPoints().get(i + 1).getY());
-                    }
-                }
-                else if(figure instanceof Etoile) {
-                    for (Point point : figure.getPoints()) {
-                        trace(((Etoile) figure).getCentre().getX(),((Etoile) figure).getCentre().getY(), point.getX(), point.getY());
-                    }
-                }
-            }
+            dessine();
         });
 
         grib_grid_canvas.heightProperty().addListener((observable, oldValue, newValue) -> {
-            for(Figure figure : controleur.dessin.getFigures()) {
-                if(figure instanceof Trace) {
-                    for (int i = 0; i < figure.getPoints().size() - 1; i++) {
-                        trace(figure.getPoints().get(i).getX(), figure.getPoints().get(i).getY(), figure.getPoints().get(i + 1).getX(), figure.getPoints().get(i + 1).getY());
-                    }
-                }
-                else if(figure instanceof Etoile) {
-                    for (Point point : figure.getPoints()) {
-                        trace(((Etoile) figure).getCentre().getX(),((Etoile) figure).getCentre().getY(), point.getX(), point.getY());
-                    }
-                }
-            }
+            dessine();
         });
     }
 
-    public void efface(){
+    public void efface() {
         grib_grid_canvas.getGraphicsContext2D().clearRect(0, 0, grib_grid_canvas.getWidth(), grib_grid_canvas.getHeight());
     }
 
-    public void trace(double x1, double y1, double x2, double y2){
+    public void trace(double x1, double y1, double x2, double y2) {
         grib_grid_canvas.getGraphicsContext2D().strokeLine(x1, y1, x2, y2);
     }
 
@@ -81,5 +59,24 @@ public class DessinController implements Initializable {
 
     public void onMouseMoved(MouseEvent mouseMovedEvent) {
         controleur.onMouseMoved(mouseMovedEvent);
+    }
+
+    public void setEpaisseur(int epaisseur){
+        grib_grid_canvas.getGraphicsContext2D().setLineWidth(epaisseur);
+    }
+
+    public void dessine(){
+        for (Figure figure : controleur.dessin.getFigures()) {
+            setEpaisseur(figure.getEpaisseur());
+            if (figure instanceof Trace) {
+                for (int i = 0; i < figure.getPoints().size() - 1; i++) {
+                    trace(figure.getPoints().get(i).getX(), figure.getPoints().get(i).getY(), figure.getPoints().get(i + 1).getX(), figure.getPoints().get(i + 1).getY());
+                }
+            } else if (figure instanceof Etoile) {
+                for (Point point : figure.getPoints()) {
+                    trace(((Etoile) figure).getCentre().getX(), ((Etoile) figure).getCentre().getY(), point.getX(), point.getY());
+                }
+            }
+        }
     }
 }

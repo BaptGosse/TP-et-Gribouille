@@ -13,7 +13,8 @@ public class OutilEtoile extends Outil{
     }
 
     public void onMousePressed(MouseEvent mousePressedEvent) {
-        etoile = new Etoile(3, "black", mousePressedEvent.getX(), mousePressedEvent.getY());
+        etoile = new Etoile(controleur.epaisseur.get(), "black", mousePressedEvent.getX(), mousePressedEvent.getY());
+        controleur.dessinController.setEpaisseur(controleur.epaisseur.get());
         controleur.dessin.addFigure(etoile);
         x = mousePressedEvent.getX();
         y = mousePressedEvent.getY();

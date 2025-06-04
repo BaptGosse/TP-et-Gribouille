@@ -80,4 +80,8 @@ public class Controleur implements Initializable {
         outil = new OutilCrayon(this);
         statutController.grib_footer_tool.textProperty().set("Outil : Crayon");
     }
+
+    public void setEpaisseur(int epaisseur){
+        this.epaisseur.set(epaisseur);
+    }
 }

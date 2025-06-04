@@ -41,6 +41,13 @@ public class MenusController implements Initializable {
                }
            }
         });
+
+        epaisseur.selectedToggleProperty().addListener((observable, oldValue, newValue) -> {
+            if(newValue != null){
+                RadioMenuItem o = (RadioMenuItem) newValue;
+                controleur.setEpaisseur(Integer.parseInt(o.getText()));
+            }
+        });
     }
 
     @FXML
