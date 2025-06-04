@@ -1,9 +1,13 @@
 package iut.gon.gribouille.controleurs;
 
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Label;
 
-public class StatutControleur {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class StatutControleur implements Initializable {
 
     @FXML
     public Label grib_footer_tool;
@@ -18,5 +22,10 @@ public class StatutControleur {
 
     public void setControleur(Controleur controleur) {
         this.controleur = controleur;
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+
     }
 }

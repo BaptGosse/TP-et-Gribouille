@@ -24,10 +24,10 @@ public class Controleur implements Initializable {
     public final SimpleObjectProperty<Color> couleur = new SimpleObjectProperty<>(Color.BLACK);
     public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
 
-    public @FXML DessinControleur dessinControleur;
-    public @FXML CouleursControleur couleursControleur;
-    public @FXML StatutControleur statutControleur;
-    public @FXML MenusControleur menusControleur;
+    @FXML public DessinControleur dessinController;
+    @FXML public CouleursControleur couleursController;
+    @FXML public StatutControleur statutController;
+    @FXML public MenusControleur menusController;
 
     public Controleur(Dessin dessin) {
         this.dessin = dessin;
@@ -35,9 +35,9 @@ public class Controleur implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        dessinControleur.setControleur(this);
-        couleursControleur.setControleur(this);
-        statutControleur.setControleur(this);
-        menusControleur.setControleur(this);
+        dessinController.setControleur(this);
+        couleursController.setControleur(this);
+        statutController.setControleur(this);
+        menusController.setControleur(this);
     }
 }

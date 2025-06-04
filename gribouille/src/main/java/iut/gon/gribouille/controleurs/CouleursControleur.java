@@ -1,11 +1,15 @@
 package iut.gon.gribouille.controleurs;
 
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.layout.TilePane;
 import javafx.scene.shape.Rectangle;
 
-public class CouleursControleur {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class CouleursControleur implements Initializable {
 
     @FXML
     public Rectangle grib_aqua;
@@ -43,4 +47,8 @@ public class CouleursControleur {
         this.controleur = controleur;
     }
 
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+
+    }
 }

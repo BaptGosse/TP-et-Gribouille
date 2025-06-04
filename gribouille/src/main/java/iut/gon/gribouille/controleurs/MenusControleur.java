@@ -1,9 +1,13 @@
 package iut.gon.gribouille.controleurs;
 
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.ToggleGroup;
 
-public class MenusControleur {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class MenusControleur implements Initializable {
 
     @FXML
     public ToggleGroup outils;
@@ -17,4 +21,9 @@ public class MenusControleur {
         this.controleur = controleur;
     }
 
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        System.out.println("MenusControleur");
+    }
 }
