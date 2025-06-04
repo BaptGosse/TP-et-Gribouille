@@ -30,7 +30,7 @@
         <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="2">
             <children>
                 <Label text="Épaisseur : " />
-                <Label id="grib_footer_thickness" text="3" />
+                <Label fx:id="grib_footer_thickness" text="1" />
             </children>
         </HBox>
         <Label fx:id="grib_footer_tool" contentDisplay="CENTER" text="Outil" GridPane.columnIndex="3" />
