@@ -2,9 +2,6 @@ package iut.gon.gribouille.controleurs;
 
 import iut.gon.gribouille.Dialogues;
 import iut.gon.gribouille.modele.Dessin;
-import iut.gon.gribouille.modele.Figure;
-import iut.gon.gribouille.modele.Trace;
-import javafx.application.Platform;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -23,16 +20,15 @@ public class Controleur implements Initializable {
     public final SimpleDoubleProperty precX = new SimpleDoubleProperty(0);
     public final SimpleDoubleProperty precY = new SimpleDoubleProperty(0);
 
-    public Figure currentFigure;
-    private Trace trace;
-
     public final SimpleObjectProperty<Color> couleur = new SimpleObjectProperty<>(Color.BLACK);
     public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
 
-    @FXML public DessinControleur dessinController;
-    @FXML public CouleursControleur couleursController;
-    @FXML public StatutControleur statutController;
-    @FXML public MenusControleur menusController;
+    @FXML public DessinController dessinController;
+    @FXML public CouleursController couleursController;
+    @FXML public StatutController statutController;
+    @FXML public MenusController menusController;
+
+    private Outil outil = new OutilCrayon(this);
 
     public Controleur(Dessin dessin) {
         this.dessin = dessin;
@@ -47,6 +43,8 @@ public class Controleur implements Initializable {
 
         statutController.grib_footer_x.textProperty().bind(precX.asString("%.0f"));
         statutController.grib_footer_y.textProperty().bind(precY.asString("%.0f"));
+
+        menusController.pencil.setSelected(true);
     }
 
     public boolean onQuitter(){
@@ -59,8 +57,7 @@ public class Controleur implements Initializable {
     public void onMousePressed(MouseEvent mousePressedEvent) {
         precX.set(mousePressedEvent.getX());
         precY.set(mousePressedEvent.getY());
-        trace = new Trace(3, "black", mousePressedEvent.getX(), mousePressedEvent.getY());
-        dessin.addFigure(trace);
+        outil.onMousePressed(mousePressedEvent);
     }
 
     public void onMouseMoved(MouseEvent mouseMovedEvent) {
@@ -69,9 +66,16 @@ public class Controleur implements Initializable {
     }
 
     public void onMouseDragged(MouseEvent mouseDraggedEvent) {
-        dessinController.trace(precX.get(), precY.get(), mouseDraggedEvent.getX(), mouseDraggedEvent.getY());
-        trace.addPoint(mouseDraggedEvent.getX(), mouseDraggedEvent.getY());
+        outil.onMouseDragged(mouseDraggedEvent);
         precX.set(mouseDraggedEvent.getX());
         precY.set(mouseDraggedEvent.getY());
+    }
+
+    public void onEtoile(){
+        outil = new OutilEtoile(this);
+    }
+
+    public void onCrayon(){
+        outil = new OutilCrayon(this);
     }
 }
