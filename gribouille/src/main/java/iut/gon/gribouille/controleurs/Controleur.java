@@ -1,7 +1,9 @@
 package iut.gon.gribouille.controleurs;
 
+import iut.gon.gribouille.Dialogues;
 import iut.gon.gribouille.modele.Dessin;
 import iut.gon.gribouille.modele.Figure;
+import javafx.application.Platform;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -39,5 +41,12 @@ public class Controleur implements Initializable {
         couleursController.setControleur(this);
         statutController.setControleur(this);
         menusController.setControleur(this);
+    }
+
+    public boolean onQuitter(){
+        if(Dialogues.confirmation()){
+            return true;
+        }
+        return false;
     }
 }
