@@ -1,6 +1,7 @@
 module iut.gon.gribouille {
     requires javafx.controls;
     requires javafx.fxml;
+    requires java.desktop;
 
 
     opens iut.gon.gribouille to javafx.fxml;

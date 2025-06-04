@@ -1,10 +1,14 @@
 package iut.gon.gribouille.controleurs;
 
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.layout.Pane;
 
-public class DessinControleur {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class DessinControleur implements Initializable {
 
     @FXML
     public Canvas grib_grid_canvas;
@@ -16,5 +20,10 @@ public class DessinControleur {
 
     public void setControleur(Controleur controleur) {
         this.controleur = controleur;
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+
     }
 }

@@ -20,21 +20,16 @@ public class GribouilleApplication extends Application {
         fxmlLoader.setController(controller);
         Scene scene = new Scene(fxmlLoader.load());
 
-        fermerFenetre(stage);
+        fermerFenetre(stage, controller);
 
         stage.titleProperty().bind(dessin.nomDuFichierProperty());
         stage.setScene(scene);
         stage.show();
     }
 
-    private void fermerFenetre(Stage stage) {
+    private void fermerFenetre(Stage stage, Controleur controller) {
         stage.setOnCloseRequest(event -> {
-            boolean confirmationResult = Dialogues.confirmation();
-            if (confirmationResult) {
-                Platform.exit();
-            } else {
-                event.consume();
-            }
+            if(!controller.onQuitter()) event.consume();
         });
     }
 
