@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -63,6 +64,10 @@ public class DessinController implements Initializable {
 
     public void setEpaisseur(int epaisseur){
         grib_grid_canvas.getGraphicsContext2D().setLineWidth(epaisseur);
+    }
+
+    public void setCouleur(Color couleur){
+        grib_grid_canvas.getGraphicsContext2D().setStroke(couleur);
     }
 
     public void dessine(){

@@ -86,4 +86,8 @@ public class Controleur implements Initializable {
     public void setEpaisseur(int epaisseur){
         this.epaisseur.set(epaisseur);
     }
+
+    public void setCouleur(Color color){
+        this.couleur.set(color);
+    }
 }
