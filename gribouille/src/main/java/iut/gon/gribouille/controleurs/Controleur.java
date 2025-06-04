@@ -44,6 +44,9 @@ public class Controleur implements Initializable {
         couleursController.setControleur(this);
         statutController.setControleur(this);
         menusController.setControleur(this);
+
+        statutController.grib_footer_x.textProperty().bind(precX.asString("%.0f"));
+        statutController.grib_footer_y.textProperty().bind(precY.asString("%.0f"));
     }
 
     public boolean onQuitter(){
