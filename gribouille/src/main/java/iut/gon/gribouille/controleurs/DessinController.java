@@ -1,6 +1,9 @@
 package iut.gon.gribouille.controleurs;
 
+import iut.gon.gribouille.modele.Etoile;
 import iut.gon.gribouille.modele.Figure;
+import iut.gon.gribouille.modele.Point;
+import iut.gon.gribouille.modele.Trace;
 import javafx.scene.input.MouseEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -31,16 +34,30 @@ public class DessinController implements Initializable {
 
         grib_grid_canvas.widthProperty().addListener((observable, oldValue, newValue) -> {
             for(Figure figure : controleur.dessin.getFigures()) {
-                for(int i = 0; i < figure.getPoints().size()-1; i++){
-                    trace(figure.getPoints().get(i).getX(), figure.getPoints().get(i).getY(), figure.getPoints().get(i+1).getX(), figure.getPoints().get(i+1).getY());
+                if(figure instanceof Trace) {
+                    for (int i = 0; i < figure.getPoints().size() - 1; i++) {
+                        trace(figure.getPoints().get(i).getX(), figure.getPoints().get(i).getY(), figure.getPoints().get(i + 1).getX(), figure.getPoints().get(i + 1).getY());
+                    }
+                }
+                else if(figure instanceof Etoile) {
+                    for (Point point : figure.getPoints()) {
+                        trace(((Etoile) figure).getCentre().getX(),((Etoile) figure).getCentre().getY(), point.getX(), point.getY());
+                    }
                 }
             }
         });
 
         grib_grid_canvas.heightProperty().addListener((observable, oldValue, newValue) -> {
             for(Figure figure : controleur.dessin.getFigures()) {
-                for(int i = 0; i < figure.getPoints().size()-1; i++){
-                    trace(figure.getPoints().get(i).getX(), figure.getPoints().get(i).getY(), figure.getPoints().get(i+1).getX(), figure.getPoints().get(i+1).getY());
+                if(figure instanceof Trace) {
+                    for (int i = 0; i < figure.getPoints().size() - 1; i++) {
+                        trace(figure.getPoints().get(i).getX(), figure.getPoints().get(i).getY(), figure.getPoints().get(i + 1).getX(), figure.getPoints().get(i + 1).getY());
+                    }
+                }
+                else if(figure instanceof Etoile) {
+                    for (Point point : figure.getPoints()) {
+                        trace(((Etoile) figure).getCentre().getX(),((Etoile) figure).getCentre().getY(), point.getX(), point.getY());
+                    }
                 }
             }
         });
