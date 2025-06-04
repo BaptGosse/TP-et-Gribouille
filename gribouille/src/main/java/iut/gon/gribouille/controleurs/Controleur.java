@@ -73,9 +73,11 @@ public class Controleur implements Initializable {
 
     public void onEtoile(){
         outil = new OutilEtoile(this);
+        statutController.grib_footer_tool.textProperty().set("Outil : Étoile");
     }
 
     public void onCrayon(){
         outil = new OutilCrayon(this);
+        statutController.grib_footer_tool.textProperty().set("Outil : Crayon");
     }
 }

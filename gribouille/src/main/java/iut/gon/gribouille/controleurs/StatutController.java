@@ -7,7 +7,7 @@ import javafx.scene.control.Label;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class StatutControleur implements Initializable {
+public class StatutController implements Initializable {
 
     @FXML
     public Label grib_footer_tool;

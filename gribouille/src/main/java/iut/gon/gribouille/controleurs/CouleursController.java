@@ -9,7 +9,7 @@ import javafx.scene.shape.Rectangle;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class CouleursControleur implements Initializable {
+public class CouleursController implements Initializable {
 
     @FXML
     public Rectangle grib_aqua;

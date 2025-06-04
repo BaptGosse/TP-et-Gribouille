@@ -1,7 +1,6 @@
 package iut.gon.gribouille.controleurs;
 
 import iut.gon.gribouille.modele.Figure;
-import iut.gon.gribouille.modele.Trace;
 import javafx.scene.input.MouseEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -11,7 +10,7 @@ import javafx.scene.layout.Pane;
 import java.net.URL;
 import java.util.ResourceBundle;
 
-public class DessinControleur implements Initializable {
+public class DessinController implements Initializable {
 
     @FXML
     public Canvas grib_grid_canvas;

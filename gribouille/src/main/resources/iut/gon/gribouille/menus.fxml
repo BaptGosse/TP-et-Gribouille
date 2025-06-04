@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<MenuBar BorderPane.alignment="CENTER" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controleurs.MenusControleur">
+<MenuBar BorderPane.alignment="CENTER" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controleurs.MenusController">
     <menus>
         <Menu mnemonicParsing="false" text="Dessin">
             <items>
@@ -33,12 +33,12 @@
                         <RadioMenuItem mnemonicParsing="false" text="9" toggleGroup="$epaisseur" />
                     </items>
                 </Menu>
-                <RadioMenuItem mnemonicParsing="false" text="Crayon">
+                <RadioMenuItem fx:id="pencil" mnemonicParsing="false" text="Crayon">
                     <toggleGroup>
                         <ToggleGroup fx:id="outils" />
                     </toggleGroup>
                 </RadioMenuItem>
-                <RadioMenuItem mnemonicParsing="false" text="Étoile" toggleGroup="$outils" />
+                <RadioMenuItem fx:id="starsmash" mnemonicParsing="false" text="Étoile" toggleGroup="$outils" />
             </items>
         </Menu>
         <Menu mnemonicParsing="false" text="Aide">

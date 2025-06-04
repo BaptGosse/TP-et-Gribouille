@@ -5,7 +5,7 @@
 
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.geometry.Insets?>
-<VBox prefHeight="200.0" prefWidth="115.0" style="-fx-background-color: #cccccc;" BorderPane.alignment="CENTER" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controleurs.CouleursControleur">
+<VBox prefHeight="200.0" prefWidth="115.0" style="-fx-background-color: #cccccc;" BorderPane.alignment="CENTER" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controleurs.CouleursController">
     <children>
         <ColorPicker fx:id="grib_color_selector" />
         <TilePane fx:id="grib_color" hgap="5.0" prefHeight="318.0" prefWidth="100.0" vgap="5.0">
