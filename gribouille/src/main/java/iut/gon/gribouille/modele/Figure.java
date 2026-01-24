@@ -1,12 +1,14 @@
 package iut.gon.gribouille.modele;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  Stocke une figure
  */
-public abstract class Figure {
+public abstract class Figure implements Serializable {
+  private static final long serialVersionUID = 1L;
   protected int epaisseur;
   protected String couleur;
   protected List<Point> points = new ArrayList<>();

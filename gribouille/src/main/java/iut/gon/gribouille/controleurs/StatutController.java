@@ -18,6 +18,12 @@ public class StatutController implements Initializable {
     @FXML
     public Label grib_footer_y;
 
+    @FXML
+    public Label grib_footer_thickness;
+
+    @FXML
+    public Label grib_footer_color;
+
     public Controleur controleur;
 
     public void setControleur(Controleur controleur) {

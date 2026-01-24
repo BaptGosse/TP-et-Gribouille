@@ -49,6 +49,15 @@ public class CouleursController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        grib_red.setOnMouseClicked(e -> controleur.couleur.set(javafx.scene.paint.Color.web("#ff1f1f")));
+        grib_green.setOnMouseClicked(e -> controleur.couleur.set(javafx.scene.paint.Color.web("#2fff21")));
+        grib_blue.setOnMouseClicked(e -> controleur.couleur.set(javafx.scene.paint.Color.web("#3421ff")));
+        grib_aqua.setOnMouseClicked(e -> controleur.couleur.set(javafx.scene.paint.Color.web("#21edff")));
+        grib_pink.setOnMouseClicked(e -> controleur.couleur.set(javafx.scene.paint.Color.web("#ff21cd")));
+        grib_yellow.setOnMouseClicked(e -> controleur.couleur.set(javafx.scene.paint.Color.web("#faff21")));
+        grib_black.setOnMouseClicked(e -> controleur.couleur.set(javafx.scene.paint.Color.BLACK));
+        grib_white.setOnMouseClicked(e -> controleur.couleur.set(javafx.scene.paint.Color.WHITE));
 
+        grib_color_selector.setOnAction(e -> controleur.couleur.set(grib_color_selector.getValue()));
     }
 }

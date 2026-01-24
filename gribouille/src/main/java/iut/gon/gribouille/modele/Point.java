@@ -1,9 +1,12 @@
 package iut.gon.gribouille.modele;
 
+import java.io.Serializable;
+
 /**
  Stocke un point
  */
-public class Point {
+public class Point implements Serializable {
+  private static final long serialVersionUID = 1L;
   private double x;
   private double y;
 

@@ -43,6 +43,8 @@ public class Controleur implements Initializable {
 
         statutController.grib_footer_x.textProperty().bind(precX.asString("%.0f"));
         statutController.grib_footer_y.textProperty().bind(precY.asString("%.0f"));
+        statutController.grib_footer_thickness.textProperty().bind(epaisseur.asString());
+        statutController.grib_footer_color.textProperty().bind(couleur.asString());
 
         menusController.pencil.setSelected(true);
     }

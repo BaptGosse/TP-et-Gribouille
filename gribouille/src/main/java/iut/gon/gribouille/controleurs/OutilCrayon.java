@@ -12,7 +12,11 @@ public class OutilCrayon extends Outil {
     }
 
     public void onMousePressed(MouseEvent mousePressedEvent) {
-        trace = new Trace(3, "black", mousePressedEvent.getX(), mousePressedEvent.getY());
+        String couleurString = String.format("#%02X%02X%02X",
+                (int)(controleur.couleur.get().getRed() * 255),
+                (int)(controleur.couleur.get().getGreen() * 255),
+                (int)(controleur.couleur.get().getBlue() * 255));
+        trace = new Trace(controleur.epaisseur.get(), couleurString, mousePressedEvent.getX(), mousePressedEvent.getY());
         controleur.dessin.addFigure(trace);
     }
 
